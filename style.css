@@ -16,10 +16,10 @@ body {
         #050505;
     color: white;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 /* HEADER */
-
 header {
     display: flex;
     justify-content: space-between;
@@ -30,6 +30,7 @@ header {
     z-index: 100;
     background: rgba(5, 5, 5, 0.95);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
 }
 
 .navbar {
@@ -42,6 +43,7 @@ header {
 .logo {
     font-size: 26px;
     font-weight: bold;
+    letter-spacing: 1px;
 }
 
 .logo span {
@@ -57,6 +59,7 @@ header {
     color: #aaa;
     text-decoration: none;
     font-weight: bold;
+    transition: color 0.3s ease;
 }
 
 .nav-links a:hover,
@@ -65,7 +68,6 @@ header {
 }
 
 /* HERO */
-
 .hero {
     width: 84%;
     margin: auto;
@@ -109,7 +111,6 @@ header {
 }
 
 /* BUTTONS */
-
 .buttons {
     margin-top: 30px;
     display: flex;
@@ -118,30 +119,43 @@ header {
 }
 
 .btn-red {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     padding: 13px 24px;
     background: linear-gradient(135deg, #700713, #d4142d);
     color: white;
     text-decoration: none;
     border-radius: 8px;
     font-weight: bold;
+    transition: all 0.3s ease;
 }
 
 .btn-red:hover {
-    box-shadow: 0 10px 30px rgba(210, 20, 45, 0.35);
+    box-shadow: 0 10px 30px rgba(210, 20, 45, 0.45);
+    transform: translateY(-2px);
 }
 
 .btn-dark {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     padding: 13px 24px;
     border: 1px solid #333;
     color: white;
     text-decoration: none;
     border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    transition: all 0.3s ease;
+}
+
+.btn-dark:hover {
+    border-color: #d4142d;
+    color: #ef5366;
+    transform: translateY(-2px);
 }
 
 /* PROFILE PHOTO */
-
 .profile-box {
     display: flex;
     justify-content: center;
@@ -154,6 +168,12 @@ header {
     border-radius: 30px;
     background: linear-gradient(145deg, #5e0611, #d4142d, #171717);
     box-shadow: 0 25px 80px rgba(130, 0, 20, 0.35);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.profile-glow:hover {
+    transform: scale(1.02);
+    box-shadow: 0 30px 90px rgba(212, 20, 45, 0.5);
 }
 
 .profile-glow img {
@@ -164,7 +184,6 @@ header {
 }
 
 /* SECTIONS */
-
 .section {
     width: 84%;
     margin: auto;
@@ -174,6 +193,10 @@ header {
 .section-title {
     font-size: 42px;
     margin-bottom: 35px;
+}
+
+.section-title span {
+    color: #d4142d;
 }
 
 .about-container {
@@ -191,6 +214,13 @@ header {
         rgba(255, 255, 255, 0.015)
     );
     border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(212, 20, 45, 0.5);
+    box-shadow: 0 15px 35px rgba(212, 20, 45, 0.15);
 }
 
 .card h2 {
@@ -206,8 +236,44 @@ header {
     color: #aaa;
 }
 
-/* SKILLS */
+/* BADGES & DETAILS IN CARDS */
+.card-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    background: rgba(212, 20, 45, 0.2);
+    color: #ff6b7d;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(212, 20, 45, 0.35);
+}
 
+.card-icon-red {
+    color: #d4142d;
+    margin-right: 6px;
+}
+
+.project-summary {
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.project-details {
+    margin-bottom: 20px;
+}
+
+.project-details p {
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.project-details strong {
+    color: #fff;
+}
+
+/* SKILLS */
 .skills {
     display: flex;
     flex-wrap: wrap;
@@ -217,13 +283,20 @@ header {
 .skills span {
     padding: 12px 18px;
     border-radius: 50px;
-    color: #ef7a88;
+    color: #ffffff;
     background: rgba(180, 0, 25, 0.12);
     border: 1px solid rgba(220, 20, 50, 0.25);
+    transition: all 0.25s ease;
+}
+
+.skills span:hover {
+    background: rgba(212, 20, 45, 0.3);
+    border-color: #d4142d;
+    color: #fff;
+    transform: translateY(-2px);
 }
 
 /* HOBBY CARDS */
-
 .three-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -235,6 +308,12 @@ header {
     background: #0e0e0e;
     border: 1px solid #222;
     border-radius: 15px;
+    transition: transform 0.3s ease;
+}
+
+.mini-card:hover {
+    transform: translateY(-4px);
+    border-color: #333;
 }
 
 .mini-card p {
@@ -242,7 +321,6 @@ header {
 }
 
 /* CONTACT */
-
 .contact {
     width: 84%;
     margin: 50px auto;
@@ -299,23 +377,46 @@ header {
 }
 
 /* PORTFOLIO PAGE */
+.portfolio-intro {
+    color: #aaa;
+    font-size: 16px;
+    max-width: 700px;
+    margin-bottom: 30px;
+}
 
 .portfolio-grid {
-    margin-top: 30px;
+    margin-top: 20px;
 }
 
 .portfolio-page .card {
     margin-bottom: 30px;
 }
 
-/* ACHIEVEMENT / CERTIFICATE CARDS */
+.cert-subtitle {
+    margin-bottom: 15px;
+    font-size: 14px;
+}
 
+/* ACHIEVEMENT / CERTIFICATE ITEMS */
 .achievement-item {
     margin-top: 18px;
     padding: 18px 20px;
     background: rgba(255, 255, 255, 0.04);
-    border-left: 3px solid #ff4d4d;
+    border-left: 3px solid #d4142d;
     border-radius: 8px;
+    transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.achievement-item:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-left-color: #ef5366;
+    transform: translateX(5px);
+}
+
+.cert-bullet-icon {
+    font-size: 16px;
+    margin-right: 8px;
+    color: #d4142d;
 }
 
 .achievement-item h3 {
@@ -330,21 +431,27 @@ header {
 
 .achievement-item a,
 .achievement-item a:visited {
-    color: #ff4d5a;
+    color: #ef5366;
     text-decoration: none;
 }
 
 .achievement-item a h3,
 .achievement-item a:visited h3 {
-    color: #ff4d5a;
+    color: #ef5366;
+    display: inline-flex;
+    align-items: center;
 }
 
 .achievement-item a:hover h3 {
-    color: #ff7580;
+    color: #ffffff;
+}
+
+.page-nav-buttons {
+    margin-top: 25px;
+    margin-bottom: 50px;
 }
 
 /* FOOTER */
-
 footer {
     text-align: center;
     padding: 30px;
@@ -352,10 +459,8 @@ footer {
     border-top: 1px solid #181818;
 }
 
-/* MOBILE */
-
+/* MOBILE ADAPTATION */
 @media (max-width: 850px) {
-
     header {
         padding: 18px 5%;
     }
@@ -422,5 +527,213 @@ footer {
 
     .section-title {
         font-size: 34px;
+    }
+
+    .dock {
+        height: 58px;
+        padding: 8px 14px;
+        gap: 8px;
+    }
+
+    .dock-item {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .dock-item:hover {
+        transform: scale(1.5) translateY(-18px) !important;
+    }
+}
+
+/* Subtle page entrance */
+.hero-text, .profile-box, .section, .contact, .portfolio-page {
+    animation: pageFadeIn 0.75s ease both;
+}
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Certificate links remain clear and readable */
+.achievement-item a,
+.achievement-item a:visited {
+    color: #ffffff;
+}
+.achievement-item a h3,
+.achievement-item a:visited h3 {
+    color: #ffffff;
+}
+.achievement-item a:hover h3 {
+    color: #ff7182;
+}
+
+
+/* ===== PREMIUM RED PARTICLE BACKGROUND ===== */
+body {
+    position: relative;
+    isolation: isolate;
+    background: #050505;
+}
+
+/* Soft red atmosphere and drifting particle field */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(255, 70, 92, .72) 1px, transparent 2px),
+        radial-gradient(circle, rgba(220, 20, 45, .55) 1.5px, transparent 3px),
+        radial-gradient(circle, rgba(255, 120, 135, .38) 1px, transparent 2px),
+        radial-gradient(ellipse at 18% 18%, rgba(135, 0, 22, .26), transparent 42%),
+        radial-gradient(ellipse at 82% 72%, rgba(115, 0, 20, .20), transparent 40%);
+    background-size: 145px 165px, 225px 205px, 310px 270px, auto, auto;
+    background-position: 0 0, 55px 80px, 120px 35px, center, center;
+    opacity: .48;
+    animation: particleDrift 32s linear infinite;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0%, rgba(180, 0, 30, .13), transparent 55%);
+    opacity: .9;
+}
+
+@keyframes particleDrift {
+    from { background-position: 0 0, 55px 80px, 120px 35px, center, center; }
+    to { background-position: 145px 165px, -170px 285px, 430px -235px, center, center; }
+}
+
+/* Gabriola is a Windows system font; graceful fallback on other devices */
+.name-script {
+    font-family: "Gabriola", "Segoe Script", cursive;
+    font-size: clamp(4.5rem, 8vw, 6.2rem);
+    font-weight: 600;
+    letter-spacing: .3px;
+    line-height: .92;
+    text-shadow: 0 0 28px rgba(212, 20, 45, .18);
+}
+
+.name-script span {
+    color: #e21b38;
+}
+
+/* More polished glass surfaces while retaining the black/red palette */
+header {
+    background: rgba(5, 5, 5, .82);
+    border-bottom-color: rgba(212, 20, 45, .20);
+}
+
+.card, .mini-card {
+    background: linear-gradient(145deg, rgba(25, 17, 19, .88), rgba(10, 10, 10, .78));
+    border-color: rgba(255, 255, 255, .09);
+    backdrop-filter: blur(12px);
+}
+
+.card:hover, .mini-card:hover {
+    border-color: rgba(225, 27, 56, .55);
+    box-shadow: 0 18px 45px rgba(125, 0, 22, .18);
+}
+
+.section-title {
+    letter-spacing: -.8px;
+}
+
+.skills span {
+    color: #fff;
+    background: rgba(110, 8, 24, .20);
+    border-color: rgba(225, 27, 56, .30);
+}
+
+.profile-glow {
+    box-shadow: 0 20px 85px rgba(160, 0, 28, .30), 0 0 0 1px rgba(255, 90, 110, .12);
+}
+
+.achievement-item {
+    background: rgba(22, 14, 16, .78);
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-left: 3px solid #d4142d;
+}
+
+.contact {
+    background: linear-gradient(135deg, rgba(45, 5, 13, .88), rgba(8, 8, 8, .92));
+    backdrop-filter: blur(10px);
+}
+
+a:focus-visible {
+    outline: 2px solid #ff7182;
+    outline-offset: 4px;
+    border-radius: 5px;
+}
+
+@media (max-width: 850px) {
+    .name-script {
+        font-size: clamp(3.8rem, 14vw, 5rem);
+    }
+    body::before {
+        opacity: .30;
+        animation-duration: 48s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* Portfolio typography: Gabriola-style display headings */
+h1, h2, h3, h4, h5, h6, .section-title, .contact-title {
+    font-family: "Gabriola", "Segoe Script", "Brush Script MT", cursive;
+    font-weight: 600;
+    letter-spacing: .2px;
+}
+
+/* Distinctive ambient background: drifting particles, red light orbs and fine grid */
+body::before {
+    background-image:
+        radial-gradient(circle, rgba(255, 93, 112, .82) 1px, transparent 2px),
+        radial-gradient(circle, rgba(205, 18, 48, .66) 1.4px, transparent 3px),
+        radial-gradient(circle, rgba(255, 170, 180, .52) 1px, transparent 2px),
+        radial-gradient(ellipse at 14% 22%, rgba(176, 0, 34, .30), transparent 36%),
+        radial-gradient(ellipse at 88% 62%, rgba(120, 0, 25, .28), transparent 38%),
+        linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
+    background-size: 125px 145px, 205px 185px, 285px 255px, auto, auto, 54px 54px, 54px 54px;
+    animation: particleDrift 38s linear infinite, ambientPulse 9s ease-in-out infinite alternate;
+    opacity: .52;
+}
+
+body::after {
+    background:
+        radial-gradient(circle at 8% 38%, rgba(220, 12, 45, .13), transparent 18%),
+        radial-gradient(circle at 92% 18%, rgba(255, 40, 75, .12), transparent 20%),
+        radial-gradient(ellipse at 50% 100%, rgba(115, 0, 22, .16), transparent 48%);
+    animation: ambientPulse 12s ease-in-out infinite alternate;
+}
+
+@keyframes ambientPulse {
+    from { opacity: .55; }
+    to { opacity: 1; }
+}
+
+/* More legible profile and compact supporting text */
+.card p, .mini-card p, .intro {
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    h1, h2, h3, h4, h5, h6, .section-title, .contact-title {
+        letter-spacing: 0;
     }
 }
